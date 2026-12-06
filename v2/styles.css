@@ -581,3 +581,12 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-heigh
   mask-composite: intersect;
 }
 .hero-visual::before { opacity: .6; }
+
+/* Subtle: no glow, only a slight softening at the very edges */
+.hero-visual::before { display: none; }
+.hero-media {
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(5, 20, 26, .35);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, #000 6%, #000 94%, rgba(0,0,0,.35) 100%), linear-gradient(to bottom, rgba(0,0,0,.35) 0, #000 6%, #000 94%, rgba(0,0,0,.35) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, #000 6%, #000 94%, rgba(0,0,0,.35) 100%), linear-gradient(to bottom, rgba(0,0,0,.35) 0, #000 6%, #000 94%, rgba(0,0,0,.35) 100%);
+}
