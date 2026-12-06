@@ -642,12 +642,9 @@ html { scrollbar-gutter: stable; }
 }
 .footer-logo {
   display: inline-flex;
-  padding: 10px 12px;
   margin-bottom: var(--space-5);
-  background: var(--c-paper);
-  border-radius: var(--radius);
 }
-.footer-logo img { width: auto; height: 44px; }
+.footer-logo img { width: auto; height: 56px; }
 .footer-brand p { max-width: 22rem; color: rgba(255, 255, 255, 0.78); line-height: 1.6; }
 .footer-title {
   margin-bottom: var(--space-4);
