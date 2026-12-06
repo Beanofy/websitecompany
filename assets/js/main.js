@@ -132,7 +132,7 @@
     var img = document.createElement('img');
     img.src = p.image;
     if (p.width > 400) {
-      img.srcset = p.image.replace(/.webp$/, '-400.webp') + ' 400w, ' + p.image + ' ' + p.width + 'w';
+      img.srcset = p.image.replace(/\.webp$/, '-400.webp') + ' 400w, ' + p.image + ' ' + p.width + 'w';
       img.sizes = '(max-width: 760px) 45vw, (max-width: 1100px) 30vw, 420px';
     }
     img.alt = '';
