@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-AE" class="no-js">
 <head>
+<script>(function(){try{var t=localStorage.getItem("xp-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <script>document.documentElement.className = 'js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,11 +28,6 @@
       </picture>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="menu-toggle-bars" aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="#home">Home</a></li>
@@ -42,6 +38,16 @@
       <a class="btn btn-primary header-cta" href="#contact">Contact Us</a>
       <a class="nav-phone" href="tel:+971501351090">+971 50 135 1090</a>
     </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -66,9 +72,6 @@
           <source type="image/webp" srcset="../assets/images/hero/hero-640.webp 640w, ../assets/images/hero/hero-1024.webp 1024w" sizes="100vw">
           <img src="../assets/images/hero/hero-original.jpg" width="1024" height="1000" alt="Paper cups, a stack of plates, a tissue box and disposable cutlery on a light teal surface" fetchpriority="high" decoding="async">
         </picture>
-        <figcaption class="banner-tags" aria-label="Product groups">
-          <span>Paper</span><span>Plastic</span><span>Aluminium &amp; Foam</span><span>Hygiene</span>
-        </figcaption>
       </figure>
     </div>
   </section>
@@ -340,5 +343,25 @@
 
 <script src="../assets/js/products.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.querySelector(".theme-toggle"), meta = document.querySelector("meta[name=theme-color]");
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if (meta) meta.setAttribute("content", dark ? "#0b1d23" : "#efece4");
+  }
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.classList.add("theme-anim");
+    apply(next);
+    try { localStorage.setItem("xp-theme", next); } catch (e) {}
+    setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+  });
+})();
+</script>
 </body>
 </html>
