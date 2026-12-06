@@ -7,6 +7,12 @@
   var STEP = 12;
 
   var products = window.XP_PRODUCTS || [];
+
+  // Image paths in products.js are relative to the site root. Pages in a
+  // subfolder (such as /v2/) load products.js with a "../" prefix: reuse it.
+  var dataScript = document.querySelector('script[src*="assets/js/products.js"]');
+  var ROOT = dataScript ? dataScript.getAttribute('src').replace(/assets\/js\/products\.js.*$/, '') : '';
+  if (ROOT) products.forEach(function (p) { if (!/^(\/|https?:)/.test(p.image)) p.image = ROOT + p.image; });
   var categories = window.XP_CATEGORIES || [];
   var categoryById = {};
   categories.forEach(function (c) { categoryById[c.id] = c; });
