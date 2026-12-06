@@ -62,27 +62,39 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="kicker">Ajman, United Arab Emirates</p>
-        <h1 id="hero-title">Packaging for everyday business.</h1>
+        <h1 id="hero-title">Packaging for <span class="accent">everyday business.</span></h1>
         <p class="hero-lead">Reliable packaging and hygiene supplies for restaurants, cafés, retailers, healthcare facilities and businesses.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="#products">Explore Products</a>
+          <a class="btn btn-light" href="#products">Explore Products <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-outline-light" href="#contact">Contact Sales</a>
         </div>
+        <ul class="hero-facts">
+          <li><strong>38</strong><span>Products in the catalogue</span></li>
+          <li><strong>4</strong><span>Product categories</span></li>
+          <li><strong>B2B</strong><span>Supply for businesses</span></li>
+        </ul>
       </div>
-      <figure class="hero-media">
-        <picture>
-          <source type="image/webp" srcset="../assets/images/hero/hero-640.webp 640w, ../assets/images/hero/hero-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 45vw">
-          <img src="../assets/images/hero/hero-original.jpg" width="1024" height="1000" alt="Paper cups, a stack of plates, a tissue box and disposable cutlery on a light teal surface" fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
+      <div class="hero-visual">
+        <figure class="hero-media">
+          <picture>
+            <source type="image/webp" srcset="../assets/images/hero/hero-640.webp 640w, ../assets/images/hero/hero-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 45vw">
+            <img src="../assets/images/hero/hero-original.jpg" width="1024" height="1000" alt="Paper cups, a stack of plates, a tissue box and disposable cutlery on a light teal surface" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <a class="hero-card" href="#products">
+          <span class="hero-card-label">Product collection</span>
+          <span class="hero-card-text">Paper, plastic, aluminium &amp; hygiene supplies</span>
+          <span class="hero-card-link">Browse the range <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
     </div>
 
     <div class="container">
       <ul class="category-strip" aria-label="Product categories">
-        <li><a href="#products" data-category-link="paper"><span class="cs-count">10 products</span><span class="cs-name">Paper Products</span><span class="cs-desc">Cups, plates, bags and tissue</span></a></li>
-        <li><a href="#products" data-category-link="plastic"><span class="cs-count">10 products</span><span class="cs-name">Plastic Products</span><span class="cs-desc">Containers, bags and films</span></a></li>
-        <li><a href="#products" data-category-link="aluminium-foam"><span class="cs-count">4 products</span><span class="cs-name">Aluminium &amp; Foam</span><span class="cs-desc">Foil, trays, plates and cups</span></a></li>
-        <li><a href="#products" data-category-link="hygiene"><span class="cs-count">14 products</span><span class="cs-name">Hygiene &amp; Cleaning</span><span class="cs-desc">Cleaners, gloves, masks and tools</span></a></li>
+        <li><a href="#products" data-category-link="paper"><span class="cs-text"><span class="cs-count">10 products</span><span class="cs-name">Paper Products</span><span class="cs-desc">Cups, plates, bags and tissue</span></span><img class="cs-img" src="../assets/images/products/paper-cups-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></a></li>
+        <li><a href="#products" data-category-link="plastic"><span class="cs-text"><span class="cs-count">10 products</span><span class="cs-name">Plastic Products</span><span class="cs-desc">Containers, bags and films</span></span><img class="cs-img" src="../assets/images/products/food-containers-400.webp" width="400" height="325" alt="" loading="lazy" decoding="async"></a></li>
+        <li><a href="#products" data-category-link="aluminium-foam"><span class="cs-text"><span class="cs-count">4 products</span><span class="cs-name">Aluminium &amp; Foam</span><span class="cs-desc">Foil, trays, plates and cups</span></span><img class="cs-img" src="../assets/images/products/aluminium-containers-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></a></li>
+        <li><a href="#products" data-category-link="hygiene"><span class="cs-text"><span class="cs-count">14 products</span><span class="cs-name">Hygiene &amp; Cleaning</span><span class="cs-desc">Cleaners, gloves, masks and tools</span></span><img class="cs-img" src="../assets/images/products/handwash-liquid-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></a></li>
       </ul>
     </div>
   </section>
