@@ -164,15 +164,14 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-heigh
   background: var(--teal-200);
   box-shadow: var(--shadow-lg);
 }
-.hero-banner { background: linear-gradient(180deg, #c8d9df 0%, #c3d5da 100%) !important; }
 .hero-banner picture { position: relative; z-index: 1; display: block; height: 100%; }
-.hero-banner img { --hw: 32%; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - var(--hw)), #000 calc(50% - var(--hw) + 7%), #000 calc(50% + var(--hw) - 7%), transparent calc(50% + var(--hw))); mask-image: linear-gradient(90deg, transparent calc(50% - var(--hw)), #000 calc(50% - var(--hw) + 7%), #000 calc(50% + var(--hw) - 7%), transparent calc(50% + var(--hw))); animation: banner-in 1.2s var(--ease) both; }
+.hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; animation: banner-in 1.2s var(--ease) both; }
 .hero-head > * { animation: rise .8s var(--ease) both; }
 .hero-head > :nth-child(2) { animation-delay: 70ms; }
 .hero-head > :nth-child(3) { animation-delay: 140ms; }
 @media (max-width: 760px) {
   .hero-banner { aspect-ratio: 4 / 3; border-radius: var(--r); }
-  .hero-banner img { --hw: 38.4%; }
+  .hero-banner img { object-position: 50% 60%; }
 }
 @media (max-width: 480px) {
   .hero-head .pill-label { font-size: .75rem; }
