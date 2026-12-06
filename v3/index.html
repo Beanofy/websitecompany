@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AE" class="no-js">
 <head>
-<script>(function(){try{var t=localStorage.getItem("xp-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script>(function(){var t;try{t=sessionStorage.getItem("xp-theme");}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="utf-8">
 <script>document.documentElement.className = 'js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -354,12 +354,30 @@
     if (meta) meta.setAttribute("content", dark ? "#0b1d23" : "#efece4");
   }
   apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  function animate(t) {
+    root.classList.add("theme-anim");
+    apply(t);
+    setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+  }
+  // Follow the device setting automatically, live; a click only overrides it for this visit.
+  var mq = matchMedia("(prefers-color-scheme: dark)");
+  function onDeviceChange(e) {
+    try { sessionStorage.removeItem("xp-theme"); } catch (err) {}
+    animate(e.matches ? "dark" : "light");
+  }
+  if (mq.addEventListener) mq.addEventListener("change", onDeviceChange); else if (mq.addListener) mq.addListener(onDeviceChange);
+  // Also re-check when the visitor comes back to the tab (some browsers miss the change event).
+  function recheck() {
+    var picked; try { picked = sessionStorage.getItem("xp-theme"); } catch (e) {}
+    var device = mq.matches ? "dark" : "light";
+    if (!picked && root.getAttribute("data-theme") !== device) animate(device);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) recheck(); });
+  window.addEventListener("focus", recheck);
   btn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.classList.add("theme-anim");
-    apply(next);
-    try { localStorage.setItem("xp-theme", next); } catch (e) {}
-    setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+    animate(next);
+    try { sessionStorage.setItem("xp-theme", next); } catch (e) {}
   });
 })();
 </script>
