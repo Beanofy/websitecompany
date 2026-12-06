@@ -2,6 +2,7 @@
 <html lang="en-AE" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t;try{t=sessionStorage.getItem("xp-theme");}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);})();</script>
 <script>document.documentElement.className = 'js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xtra Pack | Packaging &amp; Hygiene Supplies in Ajman, UAE</title>
@@ -25,7 +26,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/images/logo/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="assets/images/hero/hero-1024.webp" imagesrcset="assets/images/hero/hero-640.webp 640w, assets/images/hero/hero-1024.webp 1024w" imagesizes="(max-width: 860px) 100vw, 50vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/images/hero/hero-set-1024.webp" imagesrcset="assets/images/hero/hero-set-640.webp 640w, assets/images/hero/hero-set-1024.webp 1024w, assets/images/hero/hero-set-1600.webp 1600w" imagesizes="(max-width: 1320px) 94vw, 1240px" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/styles.css">
 
 <script type="application/ld+json">
@@ -71,21 +72,25 @@
       </picture>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="menu-toggle-bars" aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li><a href="#home">Home</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="btn btn-primary header-cta" href="#contact">Contact Us</a>
       <a class="nav-phone" href="tel:+971501351090">+971 50 135 1090</a>
     </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -93,70 +98,103 @@
 
   <!-- Hero -->
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Ajman, United Arab Emirates</p>
-        <h1 id="hero-title">Packaging for <em>everyday business.</em></h1>
+    <div class="container hero-head">
+      <h1 id="hero-title">Packaging for<br><span class="soft">everyday business.</span></h1>
+      <div class="hero-sub">
         <p class="hero-lead">Reliable packaging and hygiene supplies for restaurants, cafés, retailers, healthcare facilities and businesses.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#products">Explore Products</a>
-          <a class="btn btn-secondary" href="#contact">Contact Sales</a>
+          <a class="btn btn-ghost" href="#contact">Contact Sales</a>
         </div>
       </div>
-      <figure class="hero-media">
+    </div>
+    <div class="container">
+      <figure class="hero-banner">
         <picture>
-          <source type="image/webp" srcset="assets/images/hero/hero-640.webp 640w, assets/images/hero/hero-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw">
-          <img src="assets/images/hero/hero-original.jpg" width="1024" height="1000" alt="Paper cups, a stack of plates, a tissue box and disposable cutlery on a light teal surface" fetchpriority="high" decoding="async">
+          <source type="image/webp" srcset="assets/images/hero/hero-set-640.webp 640w, assets/images/hero/hero-set-1024.webp 1024w, assets/images/hero/hero-set-1600.webp 1600w" sizes="(max-width: 1320px) 94vw, 1240px">
+          <img src="assets/images/hero/hero-set-1024.webp" width="1672" height="941" alt="A stack of white disposable plates, paper cups, a tissue box and a plastic fork and spoon on a light blue surface" fetchpriority="high" decoding="async">
         </picture>
       </figure>
+    </div>
+  </section>
+
+  <!-- Category bento -->
+  <section class="section bento-section" aria-labelledby="bento-title">
+    <div class="container">
+      <div class="split-head" data-reveal>
+        <h2 id="bento-title">Four ranges.<br><span class="soft">One supplier.</span></h2>
+        <p>Everything a counter, kitchen, clinic or office goes through every day, from cups and containers to cleaning supplies.</p>
+      </div>
+      <ul class="bento" data-reveal>
+        <li class="bento-paper"><a href="#products" data-category-link="paper">
+          <span class="b-meta"><span class="b-count">10 products</span><span class="b-name">Paper Products</span><span class="b-desc">Cups, plates, bags, sandwich paper and tissue</span></span>
+          <img src="assets/images/products/paper-cups-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
+          <span class="b-go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="bento-plastic"><a href="#products" data-category-link="plastic">
+          <span class="b-meta"><span class="b-count">10 products</span><span class="b-name">Plastic Products</span><span class="b-desc">Containers, cups, cutlery, bags and films</span></span>
+          <img src="assets/images/products/food-containers-400.webp" width="400" height="325" alt="" loading="lazy" decoding="async">
+          <span class="b-go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="bento-alu"><a href="#products" data-category-link="aluminium-foam">
+          <span class="b-meta"><span class="b-count">4 products</span><span class="b-name">Aluminium &amp; Foam</span><span class="b-desc">Foil, trays, plates and cups</span></span>
+          <img src="assets/images/products/aluminium-foil-400.webp" width="400" height="193" alt="" loading="lazy" decoding="async">
+          <span class="b-go" aria-hidden="true">&#8599;</span></a></li>
+        <li class="bento-hygiene"><a href="#products" data-category-link="hygiene">
+          <span class="b-meta"><span class="b-count">14 products</span><span class="b-name">Hygiene &amp; Cleaning</span><span class="b-desc">Cleaners, sanitizer, gloves, masks and tools</span></span>
+          <img src="assets/images/products/hand-sanitizer.webp" width="348" height="317" alt="" loading="lazy" decoding="async">
+          <span class="b-go" aria-hidden="true">&#8599;</span></a></li>
+      </ul>
     </div>
   </section>
 
   <!-- Product catalogue -->
   <section class="section catalogue" id="products" aria-labelledby="products-title">
     <div class="container">
-      <div class="section-head catalogue-head">
+      <div class="section-head">
         <div>
-          <p class="eyebrow">Product catalogue</p>
-          <h2 id="products-title">Browse the range.</h2>
-          <p class="section-intro">Paper, plastic, aluminium and hygiene products for daily business use. Select a product for details and to send an enquiry.</p>
+          <p class="pill-label">Product catalogue</p>
+          <h2 id="products-title">Browse the <span class="soft">range.</span></h2>
         </div>
         <form class="search" role="search" action="#products" onsubmit="return false">
           <label class="sr-only" for="product-search">Search products</label>
           <svg class="search-icon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <input id="product-search" type="search" placeholder="Search products" autocomplete="off" spellcheck="false" aria-describedby="result-status">
+          <input id="product-search" type="search" placeholder="Search by product name or use" autocomplete="off" spellcheck="false" aria-describedby="result-status">
           <button class="search-clear" type="button" aria-label="Clear search" hidden>
             <svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </form>
       </div>
 
-      <div class="filter-bar">
-        <div class="filters" role="group" aria-label="Filter by category">
-          <button type="button" class="filter" data-category="all" aria-pressed="true">All Products</button>
-          <button type="button" class="filter" data-category="paper" aria-pressed="false">Paper</button>
-          <button type="button" class="filter" data-category="plastic" aria-pressed="false">Plastic</button>
-          <button type="button" class="filter" data-category="aluminium-foam" aria-pressed="false">Aluminium &amp; Foam</button>
-          <button type="button" class="filter" data-category="hygiene" aria-pressed="false">Hygiene</button>
+      <div class="catalogue-layout">
+        <aside class="catalogue-side">
+          <p class="sr-only" id="filter-title">Categories</p>
+          <div class="filters" role="group" aria-labelledby="filter-title">
+            <button type="button" class="filter" data-category="all" aria-pressed="true">All Products <span class="filter-count" aria-hidden="true">38</span></button>
+            <button type="button" class="filter" data-category="paper" aria-pressed="false">Paper <span class="filter-count" aria-hidden="true">10</span></button>
+            <button type="button" class="filter" data-category="plastic" aria-pressed="false">Plastic <span class="filter-count" aria-hidden="true">10</span></button>
+            <button type="button" class="filter" data-category="aluminium-foam" aria-pressed="false">Aluminium &amp; Foam <span class="filter-count" aria-hidden="true">4</span></button>
+            <button type="button" class="filter" data-category="hygiene" aria-pressed="false">Hygiene <span class="filter-count" aria-hidden="true">14</span></button>
+          </div>
+        </aside>
+
+        <div class="catalogue-main">
+          <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
+          <ul class="product-grid" aria-label="Products"></ul>
+
+          <div class="empty-state" hidden>
+            <p class="empty-title">No products match your search.</p>
+            <p>Try a different word or category, or ask our sales team. We may be able to source what you need.</p>
+            <button type="button" class="btn btn-secondary reset-filters">Reset filters</button>
+          </div>
+
+          <div class="catalogue-more">
+            <button type="button" class="btn btn-secondary show-more" hidden>Show More Products</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">The interactive catalogue needs JavaScript. To request the product list, email <a href="mailto:sales@xtrapacktrading.com">sales@xtrapacktrading.com</a> or call <a href="tel:+971501351090">+971 50 135 1090</a>.</p>
+          </noscript>
         </div>
-        <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
       </div>
-
-      <ul class="product-grid" aria-label="Products"></ul>
-
-      <div class="empty-state" hidden>
-        <p class="empty-title">No products match your search.</p>
-        <p>Try a different word or category, or ask our sales team. We may be able to source what you need.</p>
-        <button type="button" class="btn btn-secondary reset-filters">Reset filters</button>
-      </div>
-
-      <div class="catalogue-more">
-        <button type="button" class="btn btn-secondary show-more" hidden>Show More Products</button>
-      </div>
-
-      <noscript>
-        <p class="noscript-note">The interactive catalogue needs JavaScript. To request the product list, email <a href="mailto:sales@xtrapacktrading.com">sales@xtrapacktrading.com</a> or call <a href="tel:+971501351090">+971 50 135 1090</a>.</p>
-      </noscript>
     </div>
   </section>
 
@@ -164,54 +202,40 @@
   <section class="section about" id="about" aria-labelledby="about-title">
     <div class="container about-inner">
       <div class="about-intro" data-reveal>
-        <p class="eyebrow">About Xtra Pack</p>
-        <h2 id="about-title">Your local supplier in <em>Ajman.</em></h2>
+        <p class="pill-label">About Xtra Pack</p>
+        <h2 id="about-title">A local supplier for the <span class="soft">everyday essentials</span> of business.</h2>
       </div>
       <div class="about-body" data-reveal>
         <p class="about-lead">Xtra Pack is a packaging and hygiene materials supplier based in Al Jurf, Ajman, United Arab Emirates. We provide everyday packaging, disposable products, cleaning materials and hygiene supplies for businesses across multiple industries.</p>
-        <p>Our focus is on reliable service, consistent quality, practical packaging solutions and long-term customer relationships. Our sales team can help you choose sizes and pack quantities for your operation.</p>
+        <p>Our focus is on reliable service, consistent quality, practical packaging solutions and long-term customer relationships.</p>
       </div>
     </div>
     <div class="container">
-      <ol class="values" data-reveal>
-        <li>
-          <span class="value-index" aria-hidden="true">01</span>
-          <h3>Quality</h3>
-          <p>Products chosen for dependable everyday commercial use.</p>
-        </li>
-        <li>
-          <span class="value-index" aria-hidden="true">02</span>
-          <h3>Reliability</h3>
-          <p>A consistent supply of the items your business runs on.</p>
-        </li>
-        <li>
-          <span class="value-index" aria-hidden="true">03</span>
-          <h3>Customer service</h3>
-          <p>Direct contact with a sales team that answers your questions.</p>
-        </li>
-        <li>
-          <span class="value-index" aria-hidden="true">04</span>
-          <h3>Competitive pricing</h3>
-          <p>Quotations based on the sizes and quantities you need.</p>
-        </li>
-      </ol>
+      <ul class="values" data-reveal>
+        <li><h3>Quality</h3><p>Products chosen for dependable everyday commercial use.</p></li>
+        <li><h3>Reliability</h3><p>A consistent supply of the items your business runs on.</p></li>
+        <li><h3>Customer service</h3><p>Direct contact with a sales team that answers your questions.</p></li>
+        <li><h3>Competitive pricing</h3><p>Quotations based on the sizes and quantities you need.</p></li>
+      </ul>
     </div>
   </section>
 
   <!-- Industries -->
   <section class="section industries" id="industries" aria-labelledby="industries-title">
-    <div class="container industries-inner">
-      <div data-reveal>
-        <p class="eyebrow">Industries we serve</p>
-        <h2 id="industries-title">Supplies for every counter, kitchen and clinic.</h2>
+    <div class="container">
+      <div class="section-head section-head-simple" data-reveal>
+        <div>
+          <p class="pill-label">Industries we serve</p>
+          <h2 id="industries-title">Who we <span class="soft">supply.</span></h2>
+        </div>
       </div>
-      <ul class="industry-list" data-reveal>
-        <li><h3>Restaurants &amp; cafeterias</h3><p>Cups, food containers, napkins, cutlery and takeaway bags.</p></li>
-        <li><h3>Hospitality &amp; catering</h3><p>Aluminium trays, cling film, foil and tableware for events and kitchens.</p></li>
-        <li><h3>Supermarkets &amp; retail</h3><p>Carry bags, zip lock bags, stretch film and wrapping materials.</p></li>
-        <li><h3>Healthcare facilities</h3><p>Medi rolls, gloves, masks, hand sanitizer and disinfectant.</p></li>
-        <li><h3>Offices &amp; commercial spaces</h3><p>Tissue, washroom supplies, cleaning products and waste bags.</p></li>
-      </ul>
+      <ol class="industry-grid" data-reveal>
+        <li><div class="ind-media"><img src="assets/images/industries/restaurants.webp" srcset="assets/images/industries/restaurants-480.webp 480w, assets/images/industries/restaurants.webp 800w" sizes="(max-width: 440px) 90vw, (max-width: 700px) 45vw, (max-width: 1080px) 30vw, 240px" width="800" height="450" alt="Café counter with kraft takeaway bags, paper coffee cups and clear food containers" loading="lazy" decoding="async"></div><h3>Restaurants &amp; cafeterias</h3><p>Cups, food containers, napkins, cutlery and takeaway bags.</p></li>
+        <li><div class="ind-media"><img src="assets/images/industries/catering.webp" srcset="assets/images/industries/catering-480.webp 480w, assets/images/industries/catering.webp 800w" sizes="(max-width: 440px) 90vw, (max-width: 700px) 45vw, (max-width: 1080px) 30vw, 240px" width="800" height="450" alt="Commercial kitchen with stacked aluminium trays, foil and cling film rolls" loading="lazy" decoding="async"></div><h3>Hospitality &amp; catering</h3><p>Aluminium trays, cling film, foil and tableware for events and kitchens.</p></li>
+        <li><div class="ind-media"><img src="assets/images/industries/retail.webp" srcset="assets/images/industries/retail-480.webp 480w, assets/images/industries/retail.webp 800w" sizes="(max-width: 440px) 90vw, (max-width: 700px) 45vw, (max-width: 1080px) 30vw, 240px" width="800" height="450" alt="Supermarket checkout with plastic carry bags, a paper bag, zip lock bags and stretch film" loading="lazy" decoding="async"></div><h3>Supermarkets &amp; retail</h3><p>Carry bags, zip lock bags, stretch film and wrapping materials.</p></li>
+        <li><div class="ind-media"><img src="assets/images/industries/healthcare.webp" srcset="assets/images/industries/healthcare-480.webp 480w, assets/images/industries/healthcare.webp 800w" sizes="(max-width: 440px) 90vw, (max-width: 700px) 45vw, (max-width: 1080px) 30vw, 240px" width="800" height="450" alt="Clinic room with medical rolls, gloves, masks, hand sanitizer and disinfectant" loading="lazy" decoding="async"></div><h3>Healthcare facilities</h3><p>Medi rolls, gloves, masks, hand sanitizer and disinfectant.</p></li>
+        <li><div class="ind-media"><img src="assets/images/industries/offices.webp" srcset="assets/images/industries/offices-480.webp 480w, assets/images/industries/offices.webp 800w" sizes="(max-width: 440px) 90vw, (max-width: 700px) 45vw, (max-width: 1080px) 30vw, 240px" width="800" height="450" alt="Office washroom being cleaned, with a trolley of tissue, toilet rolls and cleaning sprays" loading="lazy" decoding="async"></div><h3>Offices &amp; commercial spaces</h3><p>Tissue, washroom supplies, cleaning products and waste bags.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -219,9 +243,9 @@
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="container contact-inner">
       <div class="contact-info" data-reveal>
-        <p class="eyebrow">Contact sales</p>
-        <h2 id="contact-title">What do you <em>need?</em></h2>
-        <p class="section-intro">Tell us the products, sizes and quantities you are looking for, and our sales team will get back to you.</p>
+        <p class="pill-label pill-label-dark">Contact sales</p>
+        <h2 id="contact-title">Let’s talk <span class="soft">supplies.</span></h2>
+        <p class="contact-intro">Tell us the products, sizes and quantities you need, and our sales team will get back to you.</p>
 
         <dl class="contact-list">
           <div>
@@ -238,7 +262,7 @@
           </div>
           <div>
             <dt>LinkedIn</dt>
-            <dd><a href="https://www.linkedin.com/company/xtrapack" target="_blank" rel="noopener noreferrer">linkedin.com/company/xtrapack<span class="sr-only"> (opens in a new tab)</span></a></dd>
+            <dd><a href="https://www.linkedin.com/company/xtrapack" target="_blank" rel="noopener noreferrer">Xtra Pack on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></dd>
           </div>
         </dl>
       </div>
@@ -361,5 +385,43 @@
 
 <script src="assets/js/products.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.querySelector(".theme-toggle"), meta = document.querySelector("meta[name=theme-color]");
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if (meta) meta.setAttribute("content", dark ? "#0b1d23" : "#efece4");
+  }
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  function animate(t) {
+    root.classList.add("theme-anim");
+    apply(t);
+    setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+  }
+  // Follow the device setting automatically, live; a click only overrides it for this visit.
+  var mq = matchMedia("(prefers-color-scheme: dark)");
+  function onDeviceChange(e) {
+    try { sessionStorage.removeItem("xp-theme"); } catch (err) {}
+    animate(e.matches ? "dark" : "light");
+  }
+  if (mq.addEventListener) mq.addEventListener("change", onDeviceChange); else if (mq.addListener) mq.addListener(onDeviceChange);
+  // Also re-check when the visitor comes back to the tab (some browsers miss the change event).
+  function recheck() {
+    var picked; try { picked = sessionStorage.getItem("xp-theme"); } catch (e) {}
+    var device = mq.matches ? "dark" : "light";
+    if (!picked && root.getAttribute("data-theme") !== device) animate(device);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) recheck(); });
+  window.addEventListener("focus", recheck);
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    animate(next);
+    try { sessionStorage.setItem("xp-theme", next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
