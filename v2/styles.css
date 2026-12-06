@@ -27,7 +27,9 @@
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
   --section-y: clamp(3.5rem, 2.5rem + 4vw, 6rem);
   --header-h: 80px;
-  --radius: 2px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -445,4 +447,126 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-heigh
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Soft finish: rounded shapes, pill buttons, hero photo faded into the
+   background. Overrides the sharper base styles above.
+   ========================================================================== */
+.btn { border-radius: var(--radius-pill); padding-inline: 1.6rem; }
+.header-cta { padding-inline: 1.4rem; }
+.topbar { font-size: .8125rem; }
+
+/* Hero: photo melts into the dark background instead of sitting in a box */
+.hero-visual { padding: 0; }
+.hero-visual::before {
+  /* soft light pool behind the photo */
+  top: 8%; right: 4%; bottom: 8%; left: 8%;
+  border: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(198, 218, 221, .22), transparent);
+  filter: blur(30px);
+}
+.hero-media {
+  aspect-ratio: 1 / 0.95;
+  margin-inline: -6%;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 58% at 50% 52%, #000 30%, rgba(0,0,0,.55) 58%, transparent 82%);
+  mask-image: radial-gradient(ellipse 60% 58% at 50% 52%, #000 30%, rgba(0,0,0,.55) 58%, transparent 82%);
+}
+.hero-media img { object-position: 52% 55%; }
+.hero-card {
+  left: 4%; bottom: 6%;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 24px 60px rgba(5, 20, 26, .35);
+}
+@supports (backdrop-filter: blur(8px)) {
+  .hero-card { background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px) saturate(1.3); }
+}
+.hero::before { background-size: 72px 72px; }
+.hero-facts { border-top-color: rgba(198,218,221,.14); }
+
+/* Category tiles become separate rounded cards */
+.category-strip {
+  gap: 1rem; background: transparent; border: 0; box-shadow: none; overflow: visible; border-radius: 0;
+}
+.category-strip li + li { border-left: 0; }
+.category-strip a {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(13, 36, 44, .1);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .2s ease;
+}
+.category-strip a::before { display: none; }
+.category-strip a:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 26px 50px rgba(13, 36, 44, .14); }
+.cs-img { width: 84px; height: 84px; padding: 8px; background: var(--surface); border-radius: 16px; }
+
+/* Catalogue */
+.search input { border-radius: var(--radius-pill); }
+.filters { gap: .35rem; border-top: 0; }
+.filter { border: 0; border-radius: var(--radius); }
+.filter[aria-pressed="true"] { border-left: 0; background: var(--teal-800); color: var(--white); }
+.filter[aria-pressed="true"] .filter-count { color: var(--teal-200); }
+.side-help { border-radius: var(--radius-lg); padding: 1.4rem; }
+.product-grid { gap: 1rem; background: transparent; border: 0; }
+.product-grid > li { background: transparent; }
+.product-card {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .2s ease;
+}
+.product-card::before { display: none; }
+.product-card:hover { background: var(--white); border-color: transparent; transform: translateY(-4px); box-shadow: 0 20px 44px rgba(13, 36, 44, .12); }
+.product-media { margin: .6rem .6rem 0; background: var(--surface); border-radius: 14px; }
+.product-info { padding-top: 1rem; }
+.empty-state { border-radius: var(--radius-lg); }
+
+/* About, industries */
+.values li { padding: 1.5rem; border: 0; border-radius: var(--radius-lg); background: var(--white); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(13,36,44,.05); }
+.values li::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 1rem; border-radius: 3px; background: var(--teal-800); }
+.industry-grid { gap: 1rem; border: 0; }
+.industry-grid li, .industry-grid li + li { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.ind-no { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 1.5rem; border-radius: 50%; background: var(--teal-100); color: var(--teal-800); }
+
+/* Contact */
+.enquiry-form { border-radius: 24px; }
+.field input, .field select, .field textarea { border-radius: var(--radius); border-bottom-color: transparent; }
+.form-status { border-radius: var(--radius); }
+.contact-list a { border-radius: 4px; }
+
+/* Footer, dialog */
+.footer-logo { border-radius: 0; }
+.product-dialog { border-radius: 24px; }
+.dialog-media { margin: .75rem; border-radius: 18px; }
+.dialog-note { border-radius: var(--radius); }
+
+@media (max-width: 1024px) {
+  .industry-grid li, .industry-grid li + li, .industry-grid li:nth-child(even) { padding: 1.4rem; border: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .hero-media { aspect-ratio: 16 / 11; -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 32%, rgba(0,0,0,.55) 58%, transparent 84%); mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 32%, rgba(0,0,0,.55) 58%, transparent 84%); }
+  .hero-card { left: 0; bottom: 0; }
+  .category-strip { gap: .75rem; }
+  .category-strip li:nth-child(n+3) { border-top: 0; }
+  .filter { border: 1px solid var(--line-2); border-radius: var(--radius-pill); }
+  .filter[aria-pressed="true"] { border-color: var(--teal-800); }
+}
+@media (max-width: 720px) {
+  .product-dialog { border-radius: 24px 24px 0 0; }
+}
+@media (max-width: 560px) {
+  .industry-grid li, .industry-grid li + li { padding: 1.25rem; }
+  .ind-no { margin-bottom: 1rem; }
+}
+@media (max-width: 480px) {
+  .product-grid { gap: .6rem; }
+  .product-media { margin: .4rem .4rem 0; border-radius: 12px; }
+  .cs-img { width: 56px; height: 56px; padding: 6px; border-radius: 12px; }
+  .category-strip { gap: .6rem; }
+  .category-strip a { border-radius: 16px; }
+  .values li { padding: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .hero-media { aspect-ratio: 1 / 0.8; }
+  .hero-card { position: relative; left: auto; bottom: auto; width: 100%; margin-top: -2.5rem; }
 }
