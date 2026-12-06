@@ -131,6 +131,10 @@
     media.className = 'product-media';
     var img = document.createElement('img');
     img.src = p.image;
+    if (p.width > 400) {
+      img.srcset = p.image.replace(/.webp$/, '-400.webp') + ' 400w, ' + p.image + ' ' + p.width + 'w';
+      img.sizes = '(max-width: 760px) 45vw, (max-width: 1100px) 30vw, 420px';
+    }
     img.alt = '';
     img.width = p.width;
     img.height = p.height;
@@ -166,7 +170,6 @@
 
     btn.appendChild(media);
     btn.appendChild(info);
-    btn.setAttribute('aria-label', p.name + ', ' + (categoryById[p.category] || {}).title + '. View details');
     btn.addEventListener('click', function () { openProduct(p, btn); });
     li.appendChild(btn);
     return li;
