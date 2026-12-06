@@ -478,7 +478,6 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-heigh
 [data-theme="dark"] .form-error { color: #ff9a8f; }
 [data-theme="dark"] .product-dialog::backdrop { background: rgba(0,0,0,.6); }
 [data-theme="dark"] .hero-banner { background: var(--teal-50); }
-[data-theme="dark"] .header-logo img, [data-theme="dark"] .footer-logo img { filter: brightness(2.7) saturate(.7); }
 
 /* Motion */
 .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
