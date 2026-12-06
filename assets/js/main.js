@@ -411,18 +411,58 @@
       'Product of interest: ' + (product || '-')
     ];
     var href = 'mailto:' + SALES_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = href;
+    var usedGmail = openEmail(href);
 
     formStatus.innerHTML = '';
-    formStatus.append('Your email app should now open with your enquiry. Please press send there to deliver it. If nothing opened, email us at ');
+    formStatus.append(usedGmail
+      ? 'Gmail has opened in a new tab with your enquiry. Press send there to deliver it. Prefer another email app? '
+      : 'Your email app should now open with your enquiry. Press send there to deliver it. If nothing opened, ');
     var a = document.createElement('a');
-    a.href = 'mailto:' + SALES_EMAIL;
-    a.textContent = SALES_EMAIL;
+    a.href = href;
+    a.dataset.nativeMail = '';
+    a.textContent = usedGmail ? 'Open it in your default email app' : 'email us at ' + SALES_EMAIL;
     formStatus.append(a, '.');
     formStatus.hidden = false;
   });
   $$('input, textarea', form).forEach(function (f) {
     f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true' && f.checkValidity()) f.removeAttribute('aria-invalid'); });
+  });
+
+  /* ---------- Email links: Gmail on desktop, the device's mail app on phones ---------- */
+  // Desktop browsers often have no mail app set up, so mailto: links do nothing.
+  // There, every email link opens a Gmail compose window in a new tab with the
+  // recipient, subject and message already filled in. On phones and tablets the
+  // normal mailto: link opens the installed mail app (usually the Gmail app).
+  var isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  if (isTouchDevice) $('button[type="submit"]', form).textContent = 'Send email';
+
+  function gmailComposeUrl(mailtoHref) {
+    var parts = mailtoHref.replace(/^mailto:/i, '').split('?');
+    var params = new URLSearchParams(parts[1] || '');
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(decodeURIComponent(parts[0]));
+    if (params.get('subject')) url += '&su=' + encodeURIComponent(params.get('subject'));
+    if (params.get('body')) url += '&body=' + encodeURIComponent(params.get('body'));
+    return url;
+  }
+
+  // Returns true when Gmail was opened, false when the mailto: link was used.
+  function openEmail(mailtoHref) {
+    if (!isTouchDevice) {
+      // No 'noopener' feature here: with it window.open always returns null,
+      // which would hide whether a popup blocker stopped the tab.
+      var win = window.open(gmailComposeUrl(mailtoHref), '_blank');
+      if (win) { try { win.opener = null; } catch (err) { /* ignore */ } return true; }
+    }
+    window.location.href = mailtoHref;
+    return false;
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="mailto:"]');
+    if (!link || isTouchDevice || 'nativeMail' in link.dataset) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openEmail(link.href);
   });
 
   /* ---------- Footer year ---------- */
